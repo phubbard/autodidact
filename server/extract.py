@@ -12,6 +12,8 @@ caller can fetch the real article. News+ exclusives have no target; the
 landing page's own title and description are all there is.
 """
 
+from __future__ import annotations  # `str | None` hints on Python 3.9 (macOS's /usr/bin/python3)
+
 import html as htmllib
 import re
 import urllib.error

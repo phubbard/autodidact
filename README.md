@@ -37,6 +37,14 @@ AUTODIDACT_DB=./autodidact.db AUTODIDACT_TOKEN=$AUTODIDACT_TOKEN venv/bin/python
 venv/bin/pytest -q tests
 ```
 
+Python 3.9 through 3.14 work (CI runs 3.12; macOS's own `/usr/bin/python3` is
+3.9). 3.15 does not yet: onnxruntime, used for semantic search, has no 3.15
+wheels. With [uv](https://docs.astral.sh/uv/) instead of `python3 -m venv`:
+
+```sh
+uv venv --python 3.14 venv && uv pip install --python venv/bin/python -r requirements.txt
+```
+
 ## Deploy to the Pi
 
 One idempotent script installs and later updates everything:
